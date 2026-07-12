@@ -42,6 +42,8 @@ async function financeTool(company) {
         }
 
         const data = quote.data[0];
+        console.log("Finance API Response:");
+        console.log(data);
 
         return {
 

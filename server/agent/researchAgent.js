@@ -18,21 +18,25 @@ async function researchAgent(company) {
         // Financial Information
         const financialInfo = await financeTool(company);
 
-        const financialSummary = `
-Current Price : ${financialInfo.price}
+        let financialSummary = "Financial data not available.";
 
-Market Cap : ${financialInfo.marketCap}
+        if (financialInfo) {
+            financialSummary = `
+Current Price : ${financialInfo.price ?? "N/A"}
 
-PE Ratio : ${financialInfo.pe}
+Market Cap : ${financialInfo.marketCap ?? "N/A"}
 
-EPS : ${financialInfo.eps}
+PE Ratio : ${financialInfo.pe ?? "N/A"}
 
-52 Week High : ${financialInfo.yearHigh}
+EPS : ${financialInfo.eps ?? "N/A"}
 
-52 Week Low : ${financialInfo.yearLow}
+52 Week High : ${financialInfo.yearHigh ?? "N/A"}
 
-Volume : ${financialInfo.volume}
+52 Week Low : ${financialInfo.yearLow ?? "N/A"}
+
+Volume : ${financialInfo.volume ?? "N/A"}
 `;
+        }
         // Latest News
         const news = await newsTool(company);
 
