@@ -1,8 +1,8 @@
 const express = require("express");
 const cors = require("cors");
 require("dotenv").config();
-
-const researchAgent = require("./agent/researchAgent");
+// const graph = require("./graph/investmentGraph");
+ const researchAgent = require("./agent/researchAgent");
 
 const app = express();
 
@@ -26,7 +26,7 @@ app.post("/ask", async (req, res) => {
         const result = await researchAgent(company);
 
         res.json({
-            answer: result.content || result
+            answer: result,
         });
 
     } catch (error) {

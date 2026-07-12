@@ -2,39 +2,61 @@ const { PromptTemplate } = require("@langchain/core/prompts");
 
 const investmentPrompt = PromptTemplate.fromTemplate(`
 
-You are an Investment Analyst.
+You are a Senior Investment Research Analyst.
 
-Company Information
+Analyze the following company using all the information provided.
 
+## Company Information
 {companyInfo}
 
-Financial Information
-
+## Financial Information
 {financialInfo}
 
-Latest News
-
+## Latest News
 {news}
 
-Now analyze everything.
+Prepare a professional investment report in Markdown.
 
-Give
+# Company Summary
 
-Company Summary
+- Explain what the company does.
 
-Strengths
+# Strengths
 
-Weaknesses
+- Mention the key strengths.
 
-Risks
+# Weaknesses
 
-Recommendation
+- Mention the major weaknesses.
 
-INVEST or PASS
+# Financial Analysis
 
-Reason
+- Analyze the company's financial health.
 
-Confidence out of 100
+# Risk Analysis
+
+- Mention possible risks.
+
+# Final Recommendation
+
+Choose only one:
+- INVEST
+- PASS
+
+Explain why.
+
+
+## Confidence
+
+At the end of your report write EXACTLY this line.
+
+CONFIDENCE_SCORE: <number>
+
+Example:
+
+CONFIDENCE_SCORE: 90
+
+Do not write anything else after this line.
 
 `);
 
